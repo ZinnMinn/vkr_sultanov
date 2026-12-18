@@ -1,0 +1,96 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+.container {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+header { margin-bottom: 20px; }
+h1 { margin: 0 0 6px; font-size: 24px; }
+.subtitle { margin: 0; color: #4b5563; }
+.samples-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #eef2ff;
+    border-radius: 8px;
+}
+.btn-sample {
+    padding: 6px 12px;
+    border: 1px solid #6366f1;
+    background: #ffffff;
+    color: #4338ca;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.btn-sample:hover { background: #6366f1; color: #ffffff; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+.field { display: flex; flex-direction: column; }
+.field label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.field input {
+    padding: 9px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.field small { color: #6b7280; font-size: 11px; margin-top: 3px; }
+.actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.btn-primary {
+    padding: 11px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary {
+    padding: 10px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 14px;
+}
+.result-card {
+    margin-bottom: 20px;
+    padding: 18px;
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+    border-radius: 10px;
+}
+.result-label { font-size: 14px; color: #065f46; }
+.result-value { font-size: 32px; font-weight: 700; color: #047857; margin-top: 4px; }
+.warnings { margin-top: 12px; font-size: 13px; color: #92400e; }
+.warnings ul { margin: 6px 0 0; padding-left: 18px; }
+.alert-error {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+    border-radius: 8px;
+}

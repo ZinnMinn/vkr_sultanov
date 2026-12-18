@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рекомендация соотношения «матрица–наполнитель»</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Прогнозирование свойств композиционных материалов</h1>
+        <p class="subtitle">Рекомендация показателя <strong>«Соотношение матрица–наполнитель»</strong> на основе нейронной сети</p>
+    </header>
+
+    {% if test_samples %}
+    <div class="samples-bar">
+        <span>Заполнить тестовым примером:</span>
+        {% for sample in test_samples %}
+        <button type="button" class="btn-sample" onclick="fillSample({{ loop.index0 }})">
+            Пример #{{ sample.sample_id }}
+        </button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="result-card">
+        <div class="result-label">Рекомендуемое {{ prediction.target_name }}:</div>
+        <div class="result-value">{{ "%.4f"|format(prediction.matrix_filler_ratio) }}</div>
+        {% if prediction.warnings %}
+        <div class="warnings">
+            <strong>Предупреждения (выход за диапазон обучающей выборки):</strong>
+            <ul>
+                {% for w in prediction.warnings %}
+                <li>{{ w.feature }}: введено {{ w.value }} (диапазон обучения: {{ w.train_min }} – {{ w.train_max }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <form action="/predict-form" method="post" class="predict-form">
+        <div class="grid">
+            {% for feat in features %}
+            <div class="field">
+                <label for="f_{{ loop.index0 }}">{{ feat.name }}</label>
+                <input
+                    id="f_{{ loop.index0 }}"
+                    name="{{ feat.name }}"
+                    type="number"
+                    step="any"
+                    required
+                    value="{{ form_values.get(feat.name, feat.median) }}"
+                >
+                <small>Мин: {{ feat.min }} | Макс: {{ feat.max }}</small>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn-primary">Рассчитать рекомендацию</button>
+            <a href="/docs" class="btn-secondary" target="_blank">Swagger API (/docs)</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    const testSamples = {{ test_samples | tojson }};
+    function fillSample(idx) {
+        const sample = testSamples[idx];
+        if (!sample || !sample.features) return;
+        for (const [name, val] of Object.entries(sample.features)) {
+            const input = document.querySelector(`input[name="${CSS.escape(name)}"]`);
+            if (input) input.value = val;
+        }
+    }
+</script>
+</body>
+</html>
