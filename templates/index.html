@@ -47,11 +47,13 @@
         }
         .field-group { display: flex; flex-direction: column; }
         .field-group label { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-        .field-group input {
+        .field-group input,
+        .field-group select {
             padding: 8px 10px;
             border: 1px solid #d1d5db;
             border-radius: 6px;
             font-size: 0.95rem;
+            background: #ffffff;
         }
         .hint { font-size: 0.78rem; color: #6b7280; margin-top: 3px; }
         .submit-btn {
@@ -139,6 +141,14 @@
             {% for f in features %}
             <div class="field-group">
                 <label for="{{ f.field }}">{{ f.label }}</label>
+                {% if f.label == 'Угол нашивки, град' %}
+                {% set current_val = form_values.get(f.field, f.median)|float %}
+                <select id="{{ f.field }}" name="{{ f.field }}" required>
+                    <option value="0" {% if current_val == 0 %}selected{% endif %}>0</option>
+                    <option value="90" {% if current_val == 90 %}selected{% endif %}>90</option>
+                </select>
+                <span class="hint">Допустимые значения: 0 или 90</span>
+                {% else %}
                 <input
                     type="number"
                     step="any"
@@ -148,6 +158,7 @@
                     required
                 >
                 <span class="hint">Мин: {{ f.min }}, Макс: {{ f.max }}, медиана: {{ f.median }}</span>
+                {% endif %}
             </div>
             {% endfor %}
         </div>
@@ -206,7 +217,9 @@
         if (!sample || !sample.features) return;
         for (const [key, val] of Object.entries(sample.features)) {
             const el = document.getElementById(key);
-            if (el) el.value = val;
+            if (el) {
+                el.value = el.tagName === 'SELECT' ? String(Math.round(Number(val))) : val;
+            }
         }
     }
 </script>
